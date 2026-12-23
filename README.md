@@ -5,6 +5,8 @@
   <img src="https://raw.githubusercontent.com/Togarriapa/ha-pi-connect/main/custom_components/pi_connect/brand/logo.png" alt="Raspberry Pi Connect logo" height="96">
 </picture>
 
+[![Add to my Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Togarriapa&repository=ha-pi-connect&category=integration)
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that shows the Raspberry Pis in your [Raspberry Pi Connect](https://connect.raspberrypi.com) account in Home Assistant. Each Pi becomes a device (model, revision/memory, serial number and OS from Connect) with:
@@ -34,7 +36,7 @@ If Connect ends the session, Home Assistant also raises a **Repairs** issue unti
 
 ## Install
 
-**HACS:** add `https://github.com/Togarriapa/ha-pi-connect` as a custom repository (type *Integration*), install **Raspberry Pi Connect**, restart Home Assistant.
+**HACS:** click **Add to my Home Assistant** above (or add `https://github.com/Togarriapa/ha-pi-connect` as a custom repository, type *Integration*), install **Raspberry Pi Connect**, restart Home Assistant.
 
 **By hand:** copy `custom_components/pi_connect` into your Home Assistant `config/custom_components/` folder and restart.
 
