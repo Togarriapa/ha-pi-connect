@@ -41,6 +41,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PiConnectConfigEntry) ->
                 hass.config_entries.async_update_entry(
                     entry, data={**entry.data, CONF_COOKIE: client.cookie}
                 )
+        if not devices and coordinator.data:
+            raise UpdateFailed("Pi Connect page parsed to 0 devices; the page layout may have changed")
         now = dt_util.utcnow()
         for device in devices.values():
             if device["online"]:

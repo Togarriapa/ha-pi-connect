@@ -87,7 +87,7 @@ class PiConnectClient:
                 fresh = resp.cookies.get(COOKIE)
                 if fresh is not None and fresh.value:
                     self.cookie = fresh.value  # Rails re-issues the cookie; keep the newest
-                if resp.status in (301, 302, 303, 401):
+                if resp.status in (301, 302, 303, 307, 308, 401):
                     raise AuthError(f"Connect sent us to {resp.headers.get('Location', 'sign-in')}")
                 if resp.status != 200:
                     raise ApiError(f"Connect answered HTTP {resp.status} for {path}")

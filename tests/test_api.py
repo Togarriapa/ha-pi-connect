@@ -35,4 +35,38 @@ assert parse_devices("<html>sign in</html>") == []
 assert clean_cookie(" abc%3D--def ") == "abc%3D--def"
 assert clean_cookie("_connect_session=abc--def;") == "abc--def"
 
+# Session handling: a login redirect or 401 is AuthError; other statuses are plain ApiError
+import asyncio  # noqa: E402
+
+import aiohttp  # noqa: E402
+from aiohttp import web  # noqa: E402
+import api  # noqa: E402
+
+
+async def check_auth() -> None:
+    async def answer(request: web.Request) -> web.Response:
+        status = int(request.query["s"])
+        return web.Response(status=status, headers={"Location": "/sign-in"} if status in (302, 307) else {}, text="x")
+
+    app = web.Application()
+    app.router.add_get("/devices", answer)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    base = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}"
+    async with aiohttp.ClientSession() as session:
+        client = api.PiConnectClient(session, "abc")
+        for status, expected in ((302, api.AuthError), (307, api.AuthError), (401, api.AuthError), (500, api.ApiError)):
+            api.SITE = base
+            try:
+                await client._get(f"/devices?s={status}")
+                raise AssertionError(f"{status} should raise")
+            except expected as err:
+                assert (type(err) is api.AuthError) == (expected is api.AuthError), (status, err)
+    await runner.cleanup()
+
+
+asyncio.run(check_auth())
+
 print("ok")

@@ -30,6 +30,7 @@ Then: *Settings → Devices & services → Add integration → Raspberry Pi Conn
 - The cookie is stored in Home Assistant's config entry, like any integration login. Anyone with it can use your Connect account (including remote shell) until the session ends, so treat it like a password.
 - Model, serial and OS are read once per Pi when Home Assistant starts; a Pi added to Connect later appears after reloading the integration.
 - The update entity only reports; update the client on the Pi (`sudo apt update && sudo apt full-upgrade`).
+- If the devices page parses to zero devices while the last refresh had some (for example Raspberry Pi changed the page layout), the refresh fails with a clear message instead of removing your devices. Reload the integration to accept a genuinely empty account.
 
 ## Test
 
