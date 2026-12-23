@@ -1,5 +1,10 @@
 # Raspberry Pi Connect for Home Assistant
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Togarriapa/ha-pi-connect/main/custom_components/pi_connect/brand/dark_logo.png">
+  <img src="https://raw.githubusercontent.com/Togarriapa/ha-pi-connect/main/custom_components/pi_connect/brand/logo.png" alt="Raspberry Pi Connect logo" height="96">
+</picture>
+
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
 
 Unofficial custom integration that shows the Raspberry Pis in your [Raspberry Pi Connect](https://connect.raspberrypi.com) account in Home Assistant. Each Pi becomes a device (model, revision/memory, serial number and OS from Connect) with:
