@@ -40,7 +40,10 @@ class PiConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = error
             else:
                 return self.async_create_entry(title="Raspberry Pi Connect", data={CONF_COOKIE: cookie})
-        return self.async_show_form(step_id="user", data_schema=SCHEMA, errors=errors)
+        return self.async_show_form(
+            step_id="user", data_schema=SCHEMA, errors=errors,
+            description_placeholders={"url": "https://connect.raspberrypi.com"},
+        )
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()

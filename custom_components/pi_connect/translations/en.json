@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Raspberry Pi Connect",
-        "description": "Raspberry Pi ID's sign-in has a bot check, so Home Assistant cannot sign in with your password. Instead: sign in at connect.raspberrypi.com in a browser, open the developer tools (F12) → Application → Cookies → https://connect.raspberrypi.com, and copy the value of the `_connect_session` cookie.",
+        "description": "Raspberry Pi ID's sign-in has a bot check, so Home Assistant cannot sign in with your password. Instead: sign in at connect.raspberrypi.com in a browser, open the developer tools (F12) → Application → Cookies → {url}, and copy the value of the `_connect_session` cookie.",
         "data": { "cookie": "_connect_session cookie" }
       },
       "reauth_confirm": {
