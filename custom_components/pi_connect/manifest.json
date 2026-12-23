@@ -1,0 +1,13 @@
+{
+  "domain": "pi_connect",
+  "name": "Raspberry Pi Connect",
+  "codeowners": ["@Togarriapa"],
+  "config_flow": true,
+  "documentation": "https://github.com/Togarriapa/ha-pi-connect",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Togarriapa/ha-pi-connect/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

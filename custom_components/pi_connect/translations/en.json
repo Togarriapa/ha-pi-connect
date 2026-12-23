@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Raspberry Pi Connect",
+        "description": "Raspberry Pi ID's sign-in has a bot check, so Home Assistant cannot sign in with your password. Instead: sign in at connect.raspberrypi.com in a browser, open the developer tools (F12) → Application → Cookies → https://connect.raspberrypi.com, and copy the value of the `_connect_session` cookie.",
+        "data": { "cookie": "_connect_session cookie" }
+      },
+      "reauth_confirm": {
+        "title": "Raspberry Pi Connect signed out",
+        "description": "Connect no longer accepts the saved session. Sign in at connect.raspberrypi.com again and paste the new `_connect_session` cookie (F12 → Application → Cookies).",
+        "data": { "cookie": "_connect_session cookie" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Connect did not accept that cookie. Copy it again right after signing in.",
+      "cannot_connect": "Could not reach connect.raspberrypi.com."
+    },
+    "abort": {
+      "already_configured": "Raspberry Pi Connect is already set up.",
+      "single_instance_allowed": "Raspberry Pi Connect is already set up.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": { "name": "Online" },
+      "screen_sharing": { "name": "Screen sharing allowed" },
+      "remote_shell": { "name": "Remote shell allowed" }
+    },
+    "sensor": {
+      "last_seen": { "name": "Last seen" }
+    },
+    "update": {
+      "client": { "name": "Connect client" }
+    }
+  }
+}
