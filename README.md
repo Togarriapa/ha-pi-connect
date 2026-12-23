@@ -1,5 +1,7 @@
 # Raspberry Pi Connect for Home Assistant
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-togarriapa-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/togarriapa)
+
 Unofficial custom integration that shows the Raspberry Pis in your [Raspberry Pi Connect](https://connect.raspberrypi.com) account in Home Assistant. Each Pi becomes a device (model, serial number and OS from Connect) with:
 
 | Entity | What it shows |
@@ -39,3 +41,11 @@ python tests/test_api.py
 ```
 
 Checks the HTML parsing offline against saved copies of the pages (needs `aiohttp`).
+
+## Support
+
+If this integration saves you time, you can [buy me a coffee](https://buymeacoffee.com/togarriapa). Thank you!
+
+## License
+
+MIT, see [LICENSE](LICENSE).
