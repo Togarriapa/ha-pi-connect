@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from homeassistant.components.update import UpdateEntity
+from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PiConnectConfigEntry
+from .api import latest_version
 from .entity import PiConnectEntity
 
 RELEASE_URL = "https://www.raspberrypi.com/documentation/services/connect.html#update"
@@ -20,10 +21,11 @@ async def async_setup_entry(
 
 
 class ClientUpdate(PiConnectEntity, UpdateEntity):
-    """Read-only: the update is installed on the Pi (apt), not from HA."""
+    """Read-only: personal accounts cannot install remotely; update on the Pi (apt)."""
 
     _attr_translation_key = "client"
     _attr_release_url = RELEASE_URL
+    _attr_supported_features = UpdateEntityFeature(0)
 
     def __init__(self, coordinator, device_id: str) -> None:
         super().__init__(coordinator, device_id, "client")
@@ -34,4 +36,4 @@ class ClientUpdate(PiConnectEntity, UpdateEntity):
 
     @property
     def latest_version(self) -> str | None:
-        return self.device["latest_version"] or self.device["version"]
+        return latest_version(self.device)

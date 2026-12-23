@@ -1,0 +1,91 @@
+<main class="page-container min-h-96 pt-6 pb-12 lg:pt-10 lg:pb-24">
+<header class="mb-6 lg:mb-10">
+  <div class="flex flex-col md:flex-row gap-4 items-start">
+    <div class="grow space-y-2">
+      <h1 class="flex items-center gap-x-2 font-bold text-2xl/tight md:text-3xl/tight">
+          <div class="size-3 shrink-0 rounded-full bg-green-600"></div>
+        PI-Docker
+      </h1>
+      <div class="flex flex-wrap gap-1 empty:hidden">
+      </div>
+    </div>
+    <div class="grow-0 flex gap-2">
+            <details class="relative" data-controller="dropdown">
+        <summary class="list-none button button--outline pr-2 whitespace-nowrap" role="button">
+          Connect via
+        </summary>
+        <div class="absolute right-0 z-10" role="menu" aria-orientation="vertical">
+            <button name="button" type="submit" disabled="disabled" data-controller="popup-button" data-popup-button-href-value="/devices/00000000-0000-0000-0000-000000000001/screen-sharing-session" data-popup-button-width-value="1280" data-popup-button-height-value="769">Screen sharing</button>
+            <button name="button" type="submit" disabled="disabled" data-controller="popup-button" data-popup-button-href-value="/devices/00000000-0000-0000-0000-000000000001/remote-shell-session" data-popup-button-width-value="720" data-popup-button-height-value="480">Remote shell</button>
+        </div>
+    </details>
+        <a class="button button--outline pl-3 pr-4" href="/devices/00000000-0000-0000-0000-000000000001/settings"><span>Settings</span></a>
+    </div>
+  </div>
+</header>
+<div class="bg-white shadow-lg rounded-2xl transform-gpu p-6 space-y-8">
+  <div>
+    <h3 class="font-bold text-sm text-neutral-500 uppercase mb-2">Hardware</h3>
+    <dl class="space-y-6 sm:space-y-2">
+      <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+        <dt class="font-bold">Serial number</dt>
+        <dd class="mt-1 sm:col-span-3 sm:mt-0 select-all">
+            <code>0000000000000001</code>
+        </dd>
+      </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+            <dt class="font-bold">Model</dt>
+            <dd class="mt-1 sm:col-span-3 sm:mt-0">
+              Raspberry Pi 5 rev 1.1
+              <span class="text-neutral-500">(16 GB)</span>
+            </dd>
+        </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Operating system</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">Raspberry Pi OS 13 (Trixie)</dd>
+        </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Kernel architecture</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">aarch64</dd>
+        </div>
+    </dl>
+  </div>
+  <div>
+    <h3 class="font-bold text-sm text-neutral-500 uppercase mb-2">Connect client</h3>
+    <dl class="space-y-6 sm:space-y-2">
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Version</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">
+    <div class="whitespace-nowrap select-all">
+      2.16.0
+    </div>
+</dd>
+        </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Daemon architecture</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">arm64</dd>
+        </div>
+      <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+        <dt class="font-bold">Last seen</dt>
+        <dd class="mt-1 sm:col-span-3 sm:mt-0">
+            Online
+        </dd>
+      </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Screen sharing</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">Allowed</dd>
+        </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Remote shell</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">Allowed</dd>
+        </div>
+        <div class="sm:grid sm:grid-cols-4 sm:gap-4">
+          <dt class="font-bold">Data</dt>
+          <dd class="mt-1 sm:col-span-3 sm:mt-0">
+            <a class="link" href="/devices/00000000-0000-0000-0000-000000000001/keys">1 key/value pair</a>
+          </dd>
+        </div>
+    </dl>
+  </div>
+</div>
+    </main>

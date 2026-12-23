@@ -4,12 +4,16 @@
       "user": {
         "title": "Raspberry Pi Connect",
         "description": "Raspberry Pi ID's sign-in has a bot check, so Home Assistant cannot sign in with your password. Instead: sign in at connect.raspberrypi.com in a browser, open the developer tools (F12) → Application → Cookies → {url}, and copy the value of the `_connect_session` cookie.",
-        "data": { "cookie": "_connect_session cookie" }
+        "data": {
+          "cookie": "_connect_session cookie"
+        }
       },
       "reauth_confirm": {
         "title": "Raspberry Pi Connect signed out",
         "description": "Connect no longer accepts the saved session. Sign in at connect.raspberrypi.com again and paste the new `_connect_session` cookie (F12 → Application → Cookies).",
-        "data": { "cookie": "_connect_session cookie" }
+        "data": {
+          "cookie": "_connect_session cookie"
+        }
       }
     },
     "error": {
@@ -24,15 +28,43 @@
   },
   "entity": {
     "binary_sensor": {
-      "online": { "name": "Online" },
-      "screen_sharing": { "name": "Screen sharing allowed" },
-      "remote_shell": { "name": "Remote shell allowed" }
+      "online": {
+        "name": "Online"
+      },
+      "screen_sharing": {
+        "name": "Screen sharing allowed"
+      },
+      "remote_shell": {
+        "name": "Remote shell allowed"
+      }
     },
     "sensor": {
-      "last_seen": { "name": "Last seen" }
+      "last_seen": {
+        "name": "Last seen"
+      },
+      "os": {
+        "name": "Operating system"
+      },
+      "kernel_architecture": {
+        "name": "Kernel architecture"
+      },
+      "daemon_architecture": {
+        "name": "Daemon architecture"
+      },
+      "devices_online": {
+        "name": "Devices online"
+      }
     },
     "update": {
-      "client": { "name": "Connect client" }
+      "client": {
+        "name": "Connect client"
+      }
+    }
+  },
+  "issues": {
+    "session_expired": {
+      "title": "Raspberry Pi Connect signed out",
+      "description": "Connect no longer accepts the saved session cookie, so the Raspberry Pis cannot be updated. Open Settings → Devices & services → Raspberry Pi Connect, choose Re-authenticate and paste a fresh `_connect_session` cookie from a browser sign-in."
     }
   }
 }

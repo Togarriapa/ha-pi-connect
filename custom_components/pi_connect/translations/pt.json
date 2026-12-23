@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Raspberry Pi Connect",
+        "description": "O início de sessão do Raspberry Pi ID tem uma verificação anti-robô, por isso o Home Assistant não consegue iniciar sessão com a sua palavra-passe. Em vez disso: inicie sessão em connect.raspberrypi.com num navegador, abra as ferramentas de programador (F12) → Aplicação → Cookies → {url} e copie o valor do cookie `_connect_session`.",
+        "data": {
+          "cookie": "Cookie _connect_session"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sessão do Raspberry Pi Connect terminada",
+        "description": "O Connect já não aceita a sessão guardada. Inicie sessão novamente em connect.raspberrypi.com e cole o novo cookie `_connect_session` (F12 → Aplicação → Cookies).",
+        "data": {
+          "cookie": "Cookie _connect_session"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "O Connect não aceitou esse cookie. Copie-o novamente logo após iniciar sessão.",
+      "cannot_connect": "Não foi possível contactar connect.raspberrypi.com."
+    },
+    "abort": {
+      "already_configured": "O Raspberry Pi Connect já está configurado.",
+      "single_instance_allowed": "O Raspberry Pi Connect já está configurado.",
+      "reauth_successful": "Sessão iniciada novamente."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "screen_sharing": {
+        "name": "Partilha de ecrã permitida"
+      },
+      "remote_shell": {
+        "name": "Shell remota permitida"
+      }
+    },
+    "sensor": {
+      "last_seen": {
+        "name": "Visto pela última vez"
+      },
+      "os": {
+        "name": "Sistema operativo"
+      },
+      "kernel_architecture": {
+        "name": "Arquitetura do kernel"
+      },
+      "daemon_architecture": {
+        "name": "Arquitetura do daemon"
+      },
+      "devices_online": {
+        "name": "Dispositivos online"
+      }
+    },
+    "update": {
+      "client": {
+        "name": "Cliente Connect"
+      }
+    }
+  },
+  "issues": {
+    "session_expired": {
+      "title": "Sessão do Raspberry Pi Connect terminada",
+      "description": "O Connect já não aceita o cookie de sessão guardado, por isso os Raspberry Pi não podem ser atualizados. Abra Definições → Dispositivos e serviços → Raspberry Pi Connect, escolha Autenticar novamente e cole um cookie `_connect_session` novo, obtido ao iniciar sessão num navegador."
+    }
+  }
+}

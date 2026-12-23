@@ -9,15 +9,18 @@ cookie of a browser sign-in and keeps the newest one Connect sends back.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime
 import html
 import re
+import time
 
 import aiohttp
 
 SITE = "https://connect.raspberrypi.com"
 COOKIE = "_connect_session"
 TIMEOUT = aiohttp.ClientTimeout(total=30)
+DETAILS_TTL = 3600  # seconds between reads of a device page
 
 _ROW = re.compile(r"<tr\b.*?</tr>", re.S)
 _CELL = re.compile(r"<td\b.*?</td>", re.S)
@@ -27,6 +30,7 @@ _UPDATE = re.compile(r'title="Version ([\d.]+) available"')
 _TIME = re.compile(r'<time\b[^>]*datetime="([^"]+)"')
 _PAIR = re.compile(r"<dt\b[^>]*>(.*?)</dt>\s*<dd\b[^>]*>(.*?)</dd>", re.S)
 _TAG = re.compile(r"<[^>]+>")
+_MODEL = re.compile(r"^(?P<model>.*?)(?: rev (?P<rev>\S+))?(?: \((?P<mem>[^)]+)\))?$")
 
 
 class ApiError(Exception):
@@ -70,11 +74,43 @@ def parse_details(page: str) -> dict[str, str]:
     return {_text(k): _text(v) for k, v in _PAIR.findall(page)}
 
 
+def normalize_details(raw: dict[str, str]) -> dict[str, str | None]:
+    """Pick what the integration uses from a detail page; rows that are missing become None."""
+    match = _MODEL.match(raw.get("Model", ""))
+    model = (match["model"] or None) if match else None
+    hw = ", ".join(x for x in (f"rev {match['rev']}" if match and match["rev"] else None,
+                               match["mem"] if match else None) if x) or None
+    return {
+        "model": model,
+        "hw_version": hw,
+        "serial": raw.get("Serial number") or None,
+        "os": raw.get("Operating system") or None,
+        "kernel_architecture": raw.get("Kernel architecture") or None,
+        "daemon_architecture": raw.get("Daemon architecture") or None,
+    }
+
+
+def latest_version(device: dict) -> str | None:
+    """The offered newer Connect client, or the installed one when none is offered."""
+    return device["latest_version"] or device["version"]
+
+
+def session_urls(device_id: str) -> dict[str, str]:
+    """Pages that open a screen-sharing or remote-shell session (the user's own browser sign-in is used)."""
+    return {
+        "screen_sharing_url": f"{SITE}/devices/{device_id}/screen-sharing-session",
+        "remote_shell_url": f"{SITE}/devices/{device_id}/remote-shell-session",
+    }
+
+
 class PiConnectClient:
-    def __init__(self, session: aiohttp.ClientSession, cookie: str) -> None:
+    def __init__(
+        self, session: aiohttp.ClientSession, cookie: str, clock: Callable[[], float] = time.monotonic
+    ) -> None:
         self._session = session
         self.cookie = clean_cookie(cookie)
-        self._details: dict[str, dict[str, str]] = {}
+        self._clock = clock
+        self._details: dict[str, tuple[float, dict]] = {}  # device id -> (read at, details)
 
     async def _get(self, path: str) -> str:
         try:
@@ -101,12 +137,19 @@ class PiConnectClient:
 
     async def fetch_devices(self) -> dict[str, dict]:
         devices = parse_devices(await self._get("/devices"))
+        now = self._clock()
         for device in devices:
-            # shortcut: model/OS/serial are read once per device per HA start; an OS
-            # upgrade shows after a restart. Re-read them on a timer if that matters.
-            if device["id"] not in self._details:
-                self._details[device["id"]] = parse_details(await self._get(f"/devices/{device['id']}"))
-            device["details"] = self._details[device["id"]]
+            cached = self._details.get(device["id"])
+            if cached is None or now - cached[0] >= DETAILS_TTL:
+                try:
+                    page = await self._get(f"/devices/{device['id']}")
+                except AuthError:
+                    raise
+                except ApiError:
+                    pass  # keep the old details (if any) and try again on the next poll
+                else:
+                    cached = self._details[device["id"]] = (now, normalize_details(parse_details(page)))
+            device["details"] = cached[1] if cached else normalize_details({})
         return {d["id"]: d for d in devices}
 
 

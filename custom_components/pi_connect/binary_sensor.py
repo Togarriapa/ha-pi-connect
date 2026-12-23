@@ -1,4 +1,4 @@
-"""Per Pi: online, and whether screen sharing and remote shell are allowed."""
+"""Per Pi: online (with the session links as attributes), and whether screen sharing and remote shell are allowed."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import PiConnectConfigEntry
+from .api import SITE, session_urls
 from .entity import PiConnectEntity
 
 SENSORS = (
@@ -47,3 +48,10 @@ class PiConnectBinarySensor(PiConnectEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool:
         return self.device[self.entity_description.key]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        # Links for dashboards; opening them uses the user's own browser sign-in. Never sign-out/delete.
+        if self.entity_description.key != "online":
+            return None
+        return {"device_url": f"{SITE}/devices/{self.device_id}", **session_urls(self.device_id)}
